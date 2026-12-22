@@ -1,0 +1,813 @@
+{
+  "name": "temperature-change-by-country",
+  "title": "Temperature Change by Country",
+  "description": "How much warmer each country's land is than in 1951–1980, by year and month since 1961. 2024 was the hottest year on record for 125 of 224 countries and territories.",
+  "keywords": [
+    "temperature change by country",
+    "warming by country",
+    "temperature anomaly by country",
+    "climate change by country",
+    "hottest year by country",
+    "monthly temperature anomaly",
+    "global warming data",
+    "faostat temperature change"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://www.fao.org/contact-us/terms/db-terms-of-use/en/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FAO, FAOSTAT: Temperature change on land",
+      "path": "https://www.fao.org/faostat/en/#data/ET"
+    },
+    {
+      "title": "NASA GISS Surface Temperature Analysis (GISTEMP v4)",
+      "path": "https://data.giss.nasa.gov/gistemp/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 550,
+    "gate": {
+      "minRows": 238,
+      "key": "country",
+      "maxKeyLoss": 0,
+      "dateField": "last_year",
+      "resources": {
+        "data/countries.csv": {
+          "minRows": 14393,
+          "key": [
+            "country",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "data/countries-monthly.csv": {
+          "minRows": 172716,
+          "key": [
+            "country",
+            "month"
+          ],
+          "dateField": "month",
+          "maxKeyLoss": 0
+        },
+        "data/regions.csv": {
+          "minRows": 2665,
+          "key": [
+            "region",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "data/former-states.csv": {
+          "minRows": 310,
+          "key": [
+            "former_state",
+            "year"
+          ],
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/summary.csv",
+      "name": "summary",
+      "title": "Latest warming and hottest year, one row per country or territory",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, named as FAO names it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO country code. Blank for Midway and Wake islands, which have none of their own."
+          },
+          {
+            "name": "m49",
+            "type": "string",
+            "description": "United Nations M49 area code, three digits with leading zeros."
+          },
+          {
+            "name": "un_member",
+            "type": "boolean",
+            "description": "true for the 193 United Nations member states, false for territories and other places."
+          },
+          {
+            "name": "first_year",
+            "type": "year",
+            "description": "First year with a figure."
+          },
+          {
+            "name": "last_year",
+            "type": "year",
+            "description": "Last year with a figure."
+          },
+          {
+            "name": "years_with_data",
+            "type": "integer",
+            "description": "Number of years with a figure.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "latest_year_change",
+            "type": "number",
+            "description": "Temperature change in the newest year of the dataset (2025), degrees Celsius compared with 1951–1980. Blank if there is no figure for that year."
+          },
+          {
+            "name": "latest_ten_year_change",
+            "type": "number",
+            "description": "Average temperature change over the newest ten years (2016–2025), degrees Celsius compared with 1951–1980. Blank with fewer than eight years of data."
+          },
+          {
+            "name": "years_in_ten",
+            "type": "integer",
+            "description": "How many of the newest ten years have a figure.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          {
+            "name": "hottest_year",
+            "type": "year",
+            "description": "Year with the largest temperature change in the place's own record here."
+          },
+          {
+            "name": "hottest_year_change",
+            "type": "number",
+            "description": "Temperature change in that hottest year, degrees Celsius compared with 1951–1980."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/countries.csv",
+      "name": "countries",
+      "title": "Yearly temperature change, one row per country or territory and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, named as FAO names it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO country code. Blank for Midway and Wake islands, which have none of their own."
+          },
+          {
+            "name": "m49",
+            "type": "string",
+            "description": "United Nations M49 area code, three digits with leading zeros."
+          },
+          {
+            "name": "un_member",
+            "type": "boolean",
+            "description": "true for the 193 United Nations member states, false for territories and other places."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Meteorological year: December of the year before to November of this year."
+          },
+          {
+            "name": "temperature_change",
+            "type": "number",
+            "description": "Change in air temperature over land compared with the place's own 1951–1980 average, degrees Celsius. Blank where FAO has no figure."
+          },
+          {
+            "name": "months_with_data",
+            "type": "integer",
+            "description": "How many of the year's twelve months have a figure. 1961 has eleven at most, because the monthly data starts in January 1961.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/countries-monthly.csv",
+      "name": "countries-monthly",
+      "title": "Monthly temperature change, one row per country or territory and month",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, named as FAO names it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Calendar month, YYYY-MM."
+          },
+          {
+            "name": "temperature_change",
+            "type": "number",
+            "description": "Change in air temperature over land compared with the same month's 1951–1980 average, degrees Celsius. Blank where FAO has no figure."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regions.csv",
+      "name": "regions",
+      "title": "Yearly temperature change for the world, continents and country groups",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World, continent, region or group, named as FAO names it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "region_type",
+            "type": "string",
+            "description": "world, continent, subregion, country group (such as the European Union or OECD) or combined area (China with Hong Kong, Macao and Taiwan; Channel Islands).",
+            "constraints": {
+              "enum": [
+                "world",
+                "continent",
+                "subregion",
+                "country group",
+                "combined area"
+              ]
+            }
+          },
+          {
+            "name": "m49",
+            "type": "string",
+            "description": "United Nations M49 area code, three digits with leading zeros."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Meteorological year: December of the year before to November of this year."
+          },
+          {
+            "name": "temperature_change",
+            "type": "number",
+            "description": "Change in air temperature over land compared with the area's own 1951–1980 average, degrees Celsius. Blank where FAO has no figure."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/former-states.csv",
+      "name": "former-states",
+      "title": "Yearly temperature change for states and reporting units that no longer exist",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "former_state",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "former_state",
+            "type": "string",
+            "description": "Former state or reporting unit, such as the USSR or Belgium-Luxembourg.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "m49",
+            "type": "string",
+            "description": "United Nations M49 area code, three digits with leading zeros."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Meteorological year: December of the year before to November of this year."
+          },
+          {
+            "name": "temperature_change",
+            "type": "number",
+            "description": "Change in air temperature over land compared with the place's own 1951–1980 average, degrees Celsius. Blank where FAO has no figure."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "hottest-year",
+      "title": "2024 was the hottest year on record for 125 of 224 countries and territories",
+      "description": "Number of countries and territories whose hottest year fell in each year. 2024 leads by far, followed by 2023 with 16 and 2025 with 14. No place had its hottest year before 2003. Records here start in 1961 for most places, and in 1991 or later for countries formed since then, such as Ukraine.",
+      "resources": [
+        "summary"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.last_year) ? utcyear(datum.last_year) : toNumber(datum.last_year)",
+            "as": "last"
+          },
+          {
+            "filter": "datum.last >= 2024"
+          },
+          {
+            "calculate": "isDate(datum.hottest_year) ? utcyear(datum.hottest_year) : toNumber(datum.hottest_year)",
+            "as": "hot"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "groupby": [
+              "hot"
+            ]
+          },
+          {
+            "calculate": "datum.hot - 0.4",
+            "as": "x0"
+          },
+          {
+            "calculate": "datum.hot + 0.4",
+            "as": "x1"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Countries and territories",
+            "axis": {
+              "tickCount": 5
+            },
+            "scale": {
+              "zero": true
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "x": {
+                "field": "x0",
+                "type": "quantitative",
+                "title": "Hottest year",
+                "axis": {
+                  "format": "d",
+                  "tickCount": 12,
+                  "tickMinStep": 1,
+                  "grid": false,
+                  "ticks": false
+                },
+                "scale": {
+                  "zero": false,
+                  "nice": false
+                }
+              },
+              "x2": {
+                "field": "x1"
+              },
+              "y2": {
+                "datum": 0
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.hot === 2024",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "hot",
+                  "title": "Hottest year",
+                  "format": "d"
+                },
+                {
+                  "field": "n",
+                  "title": "Countries and territories"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -7,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "hot",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "n",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "g20-warming",
+      "title": "Russia has warmed most of the G20 countries: 2.4°C since 1951–1980",
+      "description": "Average temperature over land in 2016–2025 compared with each country's 1951–1980 average, for the 19 countries in the G20. Germany and France come next, both above 2°C. India and Argentina have warmed least, by about 1°C and 0.9°C. The figure for all the world's land is 1.6°C.",
+      "resources": [
+        "summary"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 22
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "iso3",
+              "oneOf": [
+                "ARG",
+                "AUS",
+                "BRA",
+                "CAN",
+                "CHN",
+                "FRA",
+                "DEU",
+                "IND",
+                "IDN",
+                "ITA",
+                "JPN",
+                "MEX",
+                "RUS",
+                "SAU",
+                "ZAF",
+                "KOR",
+                "TUR",
+                "GBR",
+                "USA"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.latest_ten_year_change)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.iso3 === 'CHN' ? 'China (mainland)' : datum.iso3 === 'RUS' ? 'Russia' : datum.iso3 === 'KOR' ? 'South Korea' : datum.iso3 === 'GBR' ? 'United Kingdom' : datum.iso3 === 'USA' ? 'United States' : datum.country",
+            "as": "place"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "place",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelLimit": 160
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Warming since 1951–1980, °C (average of 2016–2025)",
+            "axis": {
+              "tickCount": 5,
+              "grid": false
+            },
+            "scale": {
+              "domain": [
+                0,
+                2.6
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.iso3 === 'RUS'",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "place",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "title": "Warming, °C",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "eu-and-world",
+      "title": "The EU has warmed 2.1°C since 1951–1980, against 1.6°C for all the world's land",
+      "description": "Temperature over land compared with the 1951–1980 average. Thin lines are single years, thick lines the average of the ten years up to that point. The two stayed close until about 1990, then the EU pulled ahead. Both had their hottest year in 2024: 2.6°C above the average in the EU, 2.1°C for all land.",
+      "resources": [
+        "regions"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "region",
+              "oneOf": [
+                "World",
+                "European Union (27)"
+              ]
+            }
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.temperature_change)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.region === 'World' ? 'World' : 'EU'",
+            "as": "short"
+          },
+          {
+            "window": [
+              {
+                "op": "mean",
+                "field": "v",
+                "as": "avg"
+              },
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "frame": [
+              -9,
+              0
+            ],
+            "sort": [
+              {
+                "field": "yr"
+              }
+            ],
+            "groupby": [
+              "region"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "nice": false,
+              "domainMin": 1961
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1,
+              "opacity": 0.35
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Change since 1951–1980, °C"
+              },
+              "color": {
+                "field": "region",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "World",
+                    "European Union (27)"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.n === 10"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 3
+            },
+            "encoding": {
+              "y": {
+                "field": "avg",
+                "type": "quantitative"
+              },
+              "color": {
+                "field": "region",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "World",
+                    "European Union (27)"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "region",
+                  "title": "Area"
+                },
+                {
+                  "field": "yr",
+                  "title": "Ten years to",
+                  "format": "d"
+                },
+                {
+                  "field": "avg",
+                  "title": "Average change, °C",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "window": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "lastyr"
+                  }
+                ],
+                "frame": [
+                  null,
+                  null
+                ]
+              },
+              {
+                "filter": "datum.yr === datum.lastyr"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "avg",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "short"
+              },
+              "color": {
+                "field": "region",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "World",
+                    "European Union (27)"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

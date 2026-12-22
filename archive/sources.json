@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "temperature-change.zip",
+      "url": "https://bulks-faostat.fao.org/production/Environment_Temperature_change_E_All_Data_(Normalized).zip",
+      "bytes": 3541208,
+      "sha256": "1acf303d3d9463e498231b74fe82c2a13ef26547d37880e10b4e5a6a25870991"
+    }
+  ]
+}
