@@ -1,7 +1,7 @@
 {
   "name": "temperature-change-by-country",
   "title": "Temperature Change by Country",
-  "description": "How much warmer each country's land is than in 1951–1980, by year and month since 1961. 2024 was the hottest year on record for 125 of 224 countries and territories.",
+  "description": "How much warmer each country's land is than in 1951–1980, by year and month since 1961. The year to November 2024 was the hottest in FAO's records for 125 of 224 countries and territories.",
   "keywords": [
     "temperature change by country",
     "warming by country",
@@ -353,8 +353,8 @@
   "views": [
     {
       "name": "hottest-year",
-      "title": "2024 was the hottest year on record for 125 of 224 countries and territories",
-      "description": "Number of countries and territories whose hottest year fell in each year. 2024 leads by far, followed by 2023 with 16 and 2025 with 14. No place had its hottest year before 2003. Records here start in 1961 for most places, and in 1991 or later for countries formed since then, such as Ukraine.",
+      "title": "2024 was the hottest year in FAO's records for 125 of 224 countries and territories",
+      "description": "Number of countries and territories whose hottest year fell in each year, for the 224 with a figure for 2024. FAO's year runs from December to November. 2023 comes second with 16 and 2025 third with 14; none of the 224 peaked before 2003. Records start in 1961 for most, and in 1991 or later for newer countries.",
       "resources": [
         "summary"
       ],
@@ -605,7 +605,7 @@
     {
       "name": "eu-and-world",
       "title": "The EU has warmed 2.1°C since 1951–1980, against 1.6°C for all the world's land",
-      "description": "Temperature over land compared with the 1951–1980 average. Thin lines are single years, thick lines the average of the ten years up to that point. The two stayed close until about 1990, then the EU pulled ahead. Both had their hottest year in 2024: 2.6°C above the average in the EU, 2.1°C for all land.",
+      "description": "Temperature over land compared with the 1951–1980 average. Thin lines are single years, thick lines the average of the ten years up to that point. The EU's ten-year average has been ahead since 1990, lately by about 0.5°C. Both had their hottest year in 2024: 2.6°C above the average in the EU, 2.1°C for all land.",
       "resources": [
         "regions"
       ],

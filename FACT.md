@@ -24,4 +24,4 @@ E
 - 2016-2025 averages: Svalbard and Jan Mayen 3.529, Belarus 2.411, Russia 2.408, Lithuania 2.346, Estonia 2.341, Latvia 2.334; Germany 2.231, France 2.132, India 0.953, Argentina 0.875; World 1.605; EU 2.070.
 - World hottest 2024 at 2.107; EU hottest 2024 at 2.636.
 - 15 places have no 2025 figure. Antigua and Barbuda, Montserrat, and Saint Kitts and Nevis share the same figures; so do Hong Kong and Macao.
-- Cross-checks (23 Dec 2026): the Met Office UK series (HadUK-Grid), same baseline and December to November year, gives 1.38 for 2016-2025 (FAO 1.373) and 1.49 for 2024 (FAO 1.485). NASA's own land series gives 1.89 for calendar 2024 and 1.73 for 2025, against FAO's 2.107 and 1.879: FAO smooths over 250 km, not 1,200 km, and weights by country area.
+- Cross-checks (23 Dec 2026): the Met Office UK series (HadUK-Grid), same baseline and December to November year, gives 1.38 for 2016-2025 (FAO 1.373) and 1.49 for 2024 (FAO 1.485). NASA's own land series gives 1.89 for calendar 2024 and 1.73 for 2025, against FAO's 2.107 and 1.879. The likely reasons, not tested: FAO smooths over 250 km, not 1,200 km, and weights by country area.
